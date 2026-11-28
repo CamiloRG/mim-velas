@@ -3,7 +3,7 @@
 Página web del catálogo de velas de MIM casa, con compra y orden de pago para ferias.
 El inventario, los pedidos y el reporte viven en una hoja de Google de MIM.
 
-- `web/` es la página que se publica (GitHub Pages). Funciona en celular, tableta y computador.
+- `docs/` es la página que se publica (GitHub Pages). Funciona en celular, tableta y computador.
 - `google/Codigo.gs` es el script que va dentro de la hoja de Google.
 - `test/` tiene una hoja simulada para probar sin tocar la real (`node test/mock-server.js`).
 

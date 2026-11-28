@@ -7,7 +7,7 @@
  *   2. Ejecuta la función "configurarHoja" una vez y autoriza.
  *   3. Implementar > Nueva implementación > Aplicación web
  *      (Ejecutar como: yo · Quién tiene acceso: cualquier persona).
- *   4. Copia la URL que termina en /exec y pégala en web/config.js.
+ *   4. Copia la URL que termina en /exec y pégala en docs/config.js.
  */
 
 var TZ = 'America/Bogota';

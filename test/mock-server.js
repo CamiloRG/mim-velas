@@ -1,5 +1,5 @@
 // Servidor de prueba: ejecuta google/Codigo.gs con una hoja de cálculo simulada en memoria,
-// y sirve la carpeta web/. Solo para probar; no se publica.
+// y sirve la carpeta docs/. Solo para probar; no se publica.
 const fs = require("fs"), path = require("path"), http = require("http"), vm = require("vm");
 const ROOT = path.join(__dirname, "..");
 const PORT = +process.env.PORT || 8787;
@@ -74,7 +74,7 @@ http.createServer((req, res) => {
   if (u.pathname === "/__age") { // envejece todas las órdenes por pagar
     sheets.Pedidos.rows.forEach((r, i) => { if (i && r[13] === "Por pagar") r[1] = new Date(Date.now() - 3600e3); }); return res.end("ok");
   }
-  let p = path.join(ROOT, "web", decodeURIComponent(u.pathname === "/" ? "/index.html" : u.pathname));
+  let p = path.join(ROOT, "docs", decodeURIComponent(u.pathname === "/" ? "/index.html" : u.pathname));
   if (p.endsWith("/config.js")) { res.setHeader("Content-Type", types[".js"]); return res.end('window.MIM_CONFIG={API_URL:"/api",WHATSAPP:"573194512286"};'); }
   fs.readFile(p, (e, d) => { if (e) { res.statusCode = 404; return res.end("no"); } res.setHeader("Content-Type", types[path.extname(p)] || "application/octet-stream"); res.end(d); });
 }).listen(PORT, () => console.log("http://localhost:" + PORT));
