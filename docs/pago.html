@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf7f1">
+<title>MIM casa · Cartel de pago</title>
+<link rel="manifest" href="pago.webmanifest">
+<link rel="icon" href="img/icon-pago.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-pago-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Sacramento&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a2a3d;--lil:#c7a0cb;--kraft:#a9855f;--bg:#fbf7f1;--mute:#7c6a7d}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:Jost,system-ui,sans-serif;color:var(--ink)}
+.tools{max-width:820px;margin:16px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools button,.tools a{height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.tools span{color:var(--mute);font-size:14px}
+.page{width:210mm;min-height:297mm;margin:0 auto 24px;background:var(--bg);padding:16mm;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 4px 20px #0002}
+.logo{font-size:46px;letter-spacing:.18em;font-weight:300}
+.logo span{font-family:Sacramento,cursive;letter-spacing:0;font-size:54px;color:var(--kraft);margin-left:6px}
+h1{font-weight:500;font-size:42px;line-height:1.1;margin:6mm 0 2mm}
+.sub{font-size:20px;margin:0 0 7mm;color:var(--mute)}
+.qrbox{background:#fff;padding:6mm;border-radius:8mm;border:3mm solid var(--lil)}
+.qrbox img{display:block;width:105mm;height:105mm;object-fit:contain}
+.key{margin-top:8mm}
+.key small{display:block;font-size:18px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+.key b{display:inline-block;margin-top:2mm;font-size:40px;font-weight:600;background:color-mix(in srgb,var(--lil) 22%,transparent);padding:2mm 7mm;border-radius:5mm;word-break:break-all}
+.holder{font-size:20px;margin:3mm 0 0}
+.steps{display:flex;gap:7mm;margin-top:9mm;font-size:17px;text-align:left}
+.steps div{flex:1}.steps b{display:block;font-size:28px;color:var(--lil)}
+.wa{margin-top:auto;font-size:18px;color:var(--mute)}
+.wa b{color:var(--ink)}
+.missing{color:#a3333d;font-size:16px}
+@media print{body{background:none}.tools{display:none}.page{margin:0;box-shadow:none}@page{size:A4;margin:0}}
+@media screen and (max-width:820px){body:not(.screen) .page{width:210mm;zoom:.45}}
+
+/* Modo pantalla para tableta */
+body.screen{background:var(--bg);overflow:hidden}
+body.screen .tools{display:none}
+body.screen .page{width:100vw;height:100vh;height:100dvh;min-height:0;margin:0;padding:3vmin 4vmin;box-shadow:none;justify-content:center;gap:1.4vmin}
+body.screen .logo{font-size:5.5vmin}
+body.screen .logo span{font-size:6.5vmin}
+body.screen h1{font-size:5.2vmin;margin:0}
+body.screen .sub{font-size:2.6vmin;margin:0}
+body.screen .qrbox{padding:2vmin;border-radius:3vmin;border-width:1vmin}
+body.screen .qrbox img{width:min(44vh,44dvh,66vw);height:min(44vh,44dvh,66vw)}
+body.screen .key{margin-top:.6vmin}
+body.screen .key small{font-size:2.2vmin}
+body.screen .key b{font-size:4.6vmin;padding:.6vmin 2.4vmin;border-radius:2vmin}
+body.screen .holder{font-size:2.4vmin;margin:0}
+body.screen .steps{margin-top:.6vmin;gap:4vmin;font-size:2.2vmin;max-width:min(150vmin,96vw)}
+body.screen .steps b{font-size:3.6vmin}
+body.screen .wa{margin-top:0;font-size:2.2vmin}
+@media (orientation:landscape){
+  body.screen .page{display:grid;grid-template-columns:auto 1fr;column-gap:6vmin;align-content:center;justify-content:center;text-align:left;padding:4vmin 6vmin}
+  body.screen .qrbox{grid-column:1;grid-row:1/9;align-self:center}
+  body.screen .qrbox img{width:min(78vh,78dvh,48vw);height:min(78vh,78dvh,48vw)}
+  body.screen .page>*:not(.qrbox){grid-column:2}
+  body.screen .steps{flex-direction:column;gap:1.6vmin;font-size:2.6vmin}
+  body.screen .steps div{display:flex;gap:2vmin;align-items:baseline}
+}
+</style>
+</head>
+<body>
+<div class="tools">
+  <button onclick="print()" type="button">Imprimir</button>
+  <a href="pago.html?pantalla=1">Modo pantalla</a>
+  <span>La llave y el titular se toman de la pestaña Config de la hoja.</span>
+</div>
+<div class="page">
+  <div class="logo">MIM<span>casa</span></div>
+  <h1>Paga aquí con Bre-B o Nequi</h1>
+  <p class="sub">Desde la app de tu banco o de Nequi, sin descargar nada.</p>
+  <div class="qrbox"><img id="qr" src="img/qr-pago.png" alt="Código QR de pago de MIM casa"></div>
+  <div class="key"><small>Llave Bre-B</small><b id="llave">…</b></div>
+  <p class="holder" id="titular">A nombre de Carolina Uribe</p>
+  <div class="steps">
+    <div><b>1</b>Escanea el QR o escribe la llave en tu app.</div>
+    <div><b>2</b>Escribe el valor que te dice Carolina.</div>
+    <div><b>3</b>Muéstrale el pago confirmado en tu celular.</div>
+  </div>
+  <p class="wa">¿Dudas? WhatsApp <b id="wa">319 451 2286</b></p>
+</div>
+<script src="config.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+if (params.has("pantalla") || standalone) document.body.classList.add("screen");
+const $ = s => document.querySelector(s);
+const fmtCel = n => String(n).replace(/^57/, "").replace(/^(\d{3})(\d{3})(\d{4})$/, "$1 $2 $3");
+
+function paint(c) {
+  const llave = (c.pagoLlave || "").trim();
+  if (llave) { $("#llave").textContent = llave; $("#llave").classList.remove("missing"); }
+  else { $("#llave").textContent = "Falta en la hoja (pago_llave)"; $("#llave").classList.add("missing"); }
+  if (c.pagoTitular) $("#titular").textContent = "A nombre de " + c.pagoTitular;
+  if (c.whatsapp) $("#wa").textContent = fmtCel(c.whatsapp);
+  const qr = (c.pagoQr || "").trim();
+  if (qr && (/^https:\/\//.test(qr) || /^[\w./-]+$/.test(qr))) $("#qr").src = qr;
+  try { localStorage.setItem("mimPagoCfg", JSON.stringify(c)); } catch (e) {}
+}
+// Lo último que se vio, por si la tableta pierde conexión
+try { const c = JSON.parse(localStorage.getItem("mimPagoCfg") || "null"); if (c) paint(c); } catch (e) {}
+async function load() {
+  const api = (window.MIM_CONFIG || {}).API_URL;
+  if (!api) return;
+  try {
+    const st = await fetch(api + "?action=state", { cache: "no-store" }).then(r => r.json());
+    if (st && st.ok) paint(st.config || {});
+  } catch (e) {}
+}
+load();
+setInterval(() => { if (!document.hidden) load(); }, 5 * 60000);
+
+async function awake() {
+  try { if ("wakeLock" in navigator && document.body.classList.contains("screen")) await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { awake(); load(); } });
+awake();
+</script>
+</body>
+</html>
