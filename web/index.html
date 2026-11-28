@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIM casa · Velas</title>
+<meta name="description" content="Catálogo de velas MIM casa. Elige tus velas y haz tu pedido.">
+<meta name="theme-color" content="#c7a0cb">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Sacramento&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shop">
+<header class="hero">
+  <img src="img/hero.jpg" alt="Caja kraft de MIM casa con un ala de ángel de yeso">
+  <div class="tag">
+    <h1>Catálogo de velas</h1>
+    <p id="heroText">Elige tus velas y envía el pedido a Carolina por WhatsApp.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Buscar: ángel, rosa, pino…" aria-label="Buscar velas" enterkeyhint="search">
+  </div>
+  <nav class="chips" id="chips" aria-label="Categorías"></nav>
+</div>
+
+<div class="notice" id="notice" hidden></div>
+<main id="list"></main>
+
+<footer>
+  <div class="logo">MIM<span>casa</span></div>
+  <p>Carolina Uribe · WhatsApp <a id="waLink" href="https://wa.me/573194512286">319 451 2286</a><br>Precios en pesos colombianos.</p>
+  <p class="small"><a href="politica.html">Tratamiento de datos personales</a></p>
+</footer>
+</div>
+
+<!-- Botón fijo del pedido -->
+<div class="cart" id="cart"><button id="openCart" type="button"><span id="cartCount">0 velas</span><span id="cartTot">Ver pedido →</span></button></div>
+<button class="myorder" id="myOrder" type="button" hidden>Ver mi orden</button>
+
+<!-- Pedido -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
+  <div class="bg" data-close></div>
+  <div class="panel">
+    <h3><span id="sheetT">Tu pedido</span><button class="x" data-close aria-label="Cerrar">×</button></h3>
+    <div id="lines"></div>
+    <div id="sums"></div>
+    <p class="note" id="totNote"></p>
+    <!-- Solo modo catálogo: envío por WhatsApp -->
+    <div id="waForm">
+      <label for="nm">Tu nombre</label>
+      <input id="nm" autocomplete="name" placeholder="Opcional">
+      <label for="nt">¿Algo más? (color, fecha de entrega, dirección…)</label>
+      <textarea id="nt" placeholder="Opcional"></textarea>
+      <a class="send wa" id="send" href="#" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+    </div>
+    <!-- Solo modo feria -->
+    <button class="send" id="toCheckout" type="button" hidden>Continuar con la compra</button>
+    <button class="clear" id="clear" type="button">Vaciar pedido</button>
+  </div>
+</div>
+
+<div class="sheet zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Detalle de la vela">
+  <div class="bg" data-close></div>
+  <div class="panel"><h3><span></span><button class="x" data-close aria-label="Cerrar">×</button></h3><div id="zoomBody"></div></div>
+</div>
+
+<!-- Datos y entrega (modo feria) -->
+<div class="sheet" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coT">
+  <div class="bg" data-close></div>
+  <div class="panel">
+    <h3><span id="coT">Tus datos</span><button class="x" data-close aria-label="Cerrar">×</button></h3>
+    <form id="coForm" novalidate>
+      <label for="coName">Nombre</label>
+      <input id="coName" name="nombre" autocomplete="name" required maxlength="60">
+      <label for="coCel">Celular (WhatsApp)</label>
+      <input id="coCel" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" required maxlength="14">
+      <fieldset class="opts" id="coDelivery">
+        <legend>Entrega</legend>
+        <label class="opt"><input type="radio" name="entrega" value="stand" checked><span><b>Me las llevo hoy</b><small>Las recoges en el stand al pagar.</small></span></label>
+        <label class="opt"><input type="radio" name="entrega" value="envio"><span><b>Envío a domicilio</b><small id="coShipTxt">+ $10.000</small></span></label>
+      </fieldset>
+      <p class="note" id="coMixed" hidden></p>
+      <div id="coAddrBox" hidden>
+        <label for="coAddr">Dirección de entrega</label>
+        <textarea id="coAddr" name="direccion" autocomplete="street-address" maxlength="200" placeholder="Calle, número, apartamento, barrio"></textarea>
+      </div>
+      <div class="sumbox" id="coSums"></div>
+      <label class="check"><input type="checkbox" id="coOk" required><span>Autorizo a <b id="coResp">Carolina Uribe · MIM casa</b> a usar mis datos para gestionar este pedido, el pago y la entrega. <a href="politica.html" target="_blank" rel="noopener">Ver política de datos</a>.</span></label>
+      <label class="check"><input type="checkbox" id="coNews"><span>Quiero recibir novedades de MIM por WhatsApp (opcional).</span></label>
+      <p class="err" id="coErr" role="alert"></p>
+      <button class="send" id="coSubmit" type="submit">Generar orden de pago</button>
+    </form>
+  </div>
+</div>
+
+<!-- Orden de pago -->
+<div class="sheet full" id="order" role="dialog" aria-modal="true" aria-labelledby="orT">
+  <div class="panel">
+    <h3><span id="orT">Orden de pago</span><button class="x" id="orClose" aria-label="Cerrar">×</button></h3>
+    <div id="orBody"></div>
+  </div>
+</div>
+
+<!-- Panel de ventas -->
+<div id="admin" hidden>
+  <header class="adm-top">
+    <div><b>Panel de ventas</b> <span class="mute" id="admWhen"></span></div>
+    <div class="adm-actions"><a href="#" id="admExit">Salir</a></div>
+  </header>
+  <div id="admLogin" class="adm-login">
+    <div class="logo">MIM<span>casa</span></div>
+    <form id="pinForm">
+      <label for="pin">PIN del panel</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+      <p class="err" id="pinErr" role="alert"></p>
+      <button class="send dark" type="submit">Entrar</button>
+    </form>
+  </div>
+  <div id="admMain" hidden>
+    <nav class="tabs" id="admTabs">
+      <button type="button" data-tab="ped" aria-pressed="true">Pedidos</button>
+      <button type="button" data-tab="inv" aria-pressed="false">Inventario</button>
+      <button type="button" data-tab="res" aria-pressed="false">Resumen</button>
+    </nav>
+    <section id="tab-ped">
+      <div class="chips" id="admFilter"></div>
+      <div id="admOrders"></div>
+    </section>
+    <section id="tab-inv" hidden>
+      <div class="search"><input id="invQ" type="search" placeholder="Buscar vela" aria-label="Buscar en inventario"></div>
+      <p class="note">Toca un número de "Disponible" para corregirlo. Precios, encargo y visibilidad se cambian en la hoja de Google.</p>
+      <div id="admInv"></div>
+    </section>
+    <section id="tab-res" hidden>
+      <div id="admRes"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Tableta: aviso de inactividad -->
+<div class="idle" id="idle" hidden><div><p>¿Sigues ahí?</p><p class="mute">Empezamos de nuevo en <b id="idleN">15</b> segundos.</p><button class="send dark" id="idleStay" type="button">Sí, seguir</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
