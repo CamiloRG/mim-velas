@@ -2,16 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartel QR · MIM casa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf7f1">
+<title>MIM casa · Cartel QR</title>
+<link rel="manifest" href="cartel.webmanifest">
+<link rel="icon" href="img/icon-cartel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-cartel-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Sacramento&display=swap">
 <style>
-:root{--ink:#3a2a3d;--lil:#c7a0cb;--kraft:#a9855f;--bg:#fbf7f1}
+:root{color-scheme:light;--ink:#3a2a3d;--lil:#c7a0cb;--kraft:#a9855f;--bg:#fbf7f1}
 *{box-sizing:border-box}
 body{margin:0;background:#ddd;font-family:Jost,system-ui,sans-serif;color:var(--ink)}
 .tools{max-width:820px;margin:16px auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools input{flex:1;min-width:220px;height:40px;padding:0 10px;border:1px solid #bbb;border-radius:8px;font:inherit}
-.tools button{height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;cursor:pointer}
+.tools input{flex:1;min-width:220px;height:40px;padding:0 10px;border:1px solid #bbb;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.tools button,.tools a{height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--ink);color:#fff;font:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .page{width:210mm;min-height:297mm;margin:0 auto 24px;background:var(--bg);padding:18mm 16mm;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 4px 20px #0002}
 .logo{font-size:52px;letter-spacing:.18em;font-weight:300;margin-top:4mm}
 .logo span{font-family:Sacramento,cursive;letter-spacing:0;font-size:60px;color:var(--kraft);margin-left:6px}
@@ -23,7 +28,29 @@ h1{font-weight:500;font-size:44px;line-height:1.1;margin:10mm 0 4mm}
 .steps div{flex:1}.steps b{display:block;font-size:30px;color:var(--lil)}
 .url{margin-top:auto;font-size:16px;color:#7c6a7d;word-break:break-all}
 @media print{body{background:none}.tools{display:none}.page{margin:0;box-shadow:none}@page{size:A4;margin:0}}
-@media screen and (max-width:820px){.page{transform-origin:top left;width:210mm;zoom:.45}}
+@media screen and (max-width:820px){body:not(.screen) .page{width:210mm;zoom:.45}}
+
+/* Modo pantalla: para dejar el cartel fijo en una tableta */
+body.screen{background:var(--bg);overflow:hidden}
+body.screen .tools{display:none}
+body.screen .page{width:100vw;height:100vh;height:100dvh;min-height:0;margin:0;padding:3vmin 4vmin;box-shadow:none;justify-content:center;gap:1.6vmin}
+body.screen .logo{font-size:6vmin;margin:0}
+body.screen .logo span{font-size:7vmin}
+body.screen h1{font-size:5.6vmin;margin:0}
+body.screen .sub{font-size:2.8vmin;margin:0}
+body.screen #qr{padding:2.4vmin;border-radius:3vmin;border-width:1vmin}
+body.screen #qr svg{width:min(52vh,52dvh,70vw);height:min(52vh,52dvh,70vw)}
+body.screen .steps{margin-top:1vmin;gap:4vmin;font-size:2.4vmin;max-width:min(150vmin,96vw)}
+body.screen .steps b{font-size:4vmin}
+body.screen .url{margin-top:0;font-size:2vmin}
+@media (orientation:landscape){
+  body.screen .page{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto 1fr auto;column-gap:6vmin;align-content:center;justify-content:center;text-align:left;padding:4vmin 6vmin}
+  body.screen #qr{grid-column:1;grid-row:1/6;align-self:center}
+  body.screen #qr svg{width:min(78vh,78dvh,50vw);height:min(78vh,78dvh,50vw)}
+  body.screen .logo,body.screen h1,body.screen .sub,body.screen .steps,body.screen .url{grid-column:2}
+  body.screen .steps{flex-direction:column;gap:2vmin;font-size:2.8vmin}
+  body.screen .steps div{display:flex;gap:2vmin;align-items:baseline}
+}
 </style>
 </head>
 <body>
@@ -31,6 +58,7 @@ h1{font-weight:500;font-size:44px;line-height:1.1;margin:10mm 0 4mm}
   <input id="u" aria-label="Dirección de la página">
   <button id="go" type="button">Actualizar QR</button>
   <button onclick="print()" type="button">Imprimir</button>
+  <a href="cartel.html?pantalla=1">Modo pantalla</a>
 </div>
 <div class="page">
   <div class="logo">MIM<span>casa</span></div>
@@ -46,15 +74,25 @@ h1{font-weight:500;font-size:44px;line-height:1.1;margin:10mm 0 4mm}
 </div>
 <script src="qrcode.js"></script>
 <script>
+const params = new URLSearchParams(location.search);
+const standalone = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches;
+if (params.has("pantalla") || standalone) document.body.classList.add("screen");
 const base = location.href.replace(/cartel\.html.*$/, "");
 const u = document.getElementById("u");
-u.value = new URLSearchParams(location.search).get("url") || base;
+u.value = params.get("url") || base;
 function draw() {
   const q = qrcode(0, "M"); q.addData(u.value.trim()); q.make();
   document.getElementById("qr").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
-  document.getElementById("urlTxt").textContent = u.value.trim().replace(/^https?:\/\//, "");
+  document.getElementById("urlTxt").textContent = u.value.trim().replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 document.getElementById("go").onclick = draw; draw();
+
+// En modo pantalla, evita que la tableta se apague
+async function awake() {
+  try { if ("wakeLock" in navigator && document.body.classList.contains("screen")) await navigator.wakeLock.request("screen"); } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) awake(); });
+awake();
 </script>
 </body>
 </html>

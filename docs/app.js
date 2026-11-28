@@ -539,5 +539,11 @@ window.addEventListener("hashchange", route);
 paintMode(); render(); updateCart(); route();
 if (API) { refresh(true); setInterval(() => { if (!document.hidden && !document.body.classList.contains("admin")) refresh(); }, 30000); }
 armIdle();
-if (TABLET) document.documentElement.dataset.tablet = "1";
+if (TABLET) {
+  document.documentElement.dataset.tablet = "1";
+  // Evita que la pantalla de la tableta se apague durante la feria
+  const awake = async () => { try { if ("wakeLock" in navigator) await navigator.wakeLock.request("screen"); } catch (e) {} };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) awake(); });
+  awake();
+}
 })();

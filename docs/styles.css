@@ -2,7 +2,7 @@
    IDEA: la caja kraft de MIM casa con su etiqueta lila; cada vela es una tarjeta del catálogo
    COLOUR and TYPE: crema y kraft, ciruela para el texto, lila de las etiquetas como acento; Jost + Sacramento para "casa"
    LAYOUT: portada, barra fija de categorías y búsqueda, cuadrícula de 2 columnas en celular, carrito fijo abajo */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#fbf7f1,#1b1419);--card:light-dark(#ffffff,#271d25);--ink:light-dark(#3a2a3d,#f3ebf2);
 --mute:light-dark(#7c6a7d,#bfaebf);--lil:#c7a0cb;--lilD:light-dark(#8c6092,#d9b9dc);--kraft:light-dark(#a9855f,#c9a47c);
 --line:light-dark(#ece3dc,#3a2d37);--wa:#1f8f4e;--ok:light-dark(#2f7a4a,#7fd19c);--warn:light-dark(#9a5b12,#f0b66b);--bad:light-dark(#a3333d,#f08a93)}
